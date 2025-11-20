@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pay Rent — UEP BH Payment System</title>
+    <style>
+        /* Reset & Body */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+        }
+
+        /* Topbar */
+        .topbar {
+            width: 100%;
+            background: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .nav {
+            width: 230px;
+            background: #34495e;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            background: #1abc9c;
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        /* Payment Form */
+        .payment-form {
+            background: #ffffff;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .payment-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .payment-form input, 
+        .payment-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .payment-form input:focus,
+        .payment-form select:focus {
+            border-color: #1abc9c;
+            outline: none;
+            box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
+        }
+
+        .payment-form button {
+            width: 100%;
+            padding: 14px;
+            background: #1abc9c;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-form button:hover {
+            background: #16a085;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+            .nav {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .nav a {
+                flex: 1 1 50%;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Pay Rent</div>
+        <div class="profile">Admin</div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <div class="main">
+            <div class="section-title">Pay Your Rent</div>
+
+            <div class="payment-form">
+                <form>
+                    <label for="tenant-name">Tenant Name</label>
+                    <input type="text" id="tenant-name" name="tenant-name" placeholder="Enter your full name" required>
+
+                    <label for="room-number">Room Number</label>
+                    <input type="text" id="room-number" name="room-number" placeholder="Enter your room number" required>
+
+                    <label for="amount">Amount to Pay</label>
+                    <input type="number" id="amount" name="amount" placeholder="₱3,000" required>
+
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" name="payment-method" required>
+                        <option value="" disabled selected>Select payment method</option>
+                        <option value="gcash">GCash</option>
+                        <option value="paymaya">PayMaya</option>
+                        <option value="bank-transfer">Bank Transfer</option>
+                    </select>
+
+                    <label for="transaction-id">Transaction/Reference ID</label>
+                    <input type="text" id="transaction-id" name="transaction-id" placeholder="Enter your payment reference ID" required>
+
+                    <button type="submit">Submit Payment</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

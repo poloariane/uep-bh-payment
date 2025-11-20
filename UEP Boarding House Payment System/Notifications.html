@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEP BH Payment System — Notifications</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e9e9e9;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #1e1e1e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .nav {
+            width: 230px;
+            background: #2c2c2c;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 5px;
+            background: #3a3a3a;
+            border-radius: 6px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #fdfdfd;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* ✅ Search bar */
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            font-size: 15px;
+        }
+
+        /* ✅ Filter buttons */
+        .filters {
+            margin-bottom: 20px;
+        }
+
+        .filters button {
+            padding: 8px 14px;
+            margin-right: 10px;
+            border: none;
+            background: #1e1e1e;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .filters button.active {
+            background: #0077ff;
+        }
+
+        /* ✅ Notification styling */
+        .notification {
+            background: #ffffff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            border-left: 6px solid transparent;
+            transition: 0.2s;
+        }
+
+        .notification.unread {
+            background: #f5faff;
+            border-left-color: #0077ff;
+        }
+
+        .notification .left {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .notification .icon {
+            font-size: 22px;
+        }
+
+        .notification .text {
+            font-size: 15px;
+        }
+
+        .notification .time {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* ✅ Buttons inside notification */
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions button {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .mark-read {
+            background: #0077ff;
+            color: white;
+        }
+
+        .delete {
+            background: #cc0000;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Notifications</div>
+        <div class="profile">Admin</div>
+    </div>
+
+    <div class="layout">
+
+        <!-- ✅ Sidebar -->
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="reports.html">Reports</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <!-- ✅ Main Content -->
+        <div class="main">
+            <div class="section-title">Notifications</div>
+
+            <!-- ✅ Search -->
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search notifications...">
+            </div>
+
+            <!-- ✅ Filters -->
+            <div class="filters">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="important">Important</button>
+                <button data-filter="paid">Payment</button>
+                <button data-filter="system">System</button>
+                <button data-filter="unread">Unread</button>
+            </div>
+
+            <!-- ✅ Notifications Container -->
+            <div id="notificationList">
+
+                <!-- Example Notifications -->
+                <div class="notification unread important" data-type="important">
+                    <div class="left">
+                        <div class="icon">⚠️</div>
+                        <div>
+                            <div class="text">Tenant “Ana Santos” has a pending balance for March.</div>
+                            <div class="time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="mark-read">Mark as Read</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="notification unread important" data-type="important">
+                    <div class="left">
+                        <div class="icon">⚠️</div>
+                        <div>
+                            <div class="text">Rent due date is near: March 15.</div>
+                            <div class="time">Yesterday</div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="mark-read">Mark as Read</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="notification paid" data-type="paid">
+                    <div class="left">
+                        <div class="icon">✅</div>
+                        <div>
+                            <div class="text">Juan Dela Cruz successfully paid ₱2,000.</div>
+                            <div class="time">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="notification system" data-type="system">
+                    <div class="left">
+                        <div class="icon">ℹ️</div>
+                        <div>
+                            <div class="text">February Report is now available.</div>
+                            <div class="time">3 days ago</div>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+            </div><!-- END LIST -->
+        </div>
+    </div>
+
+    <!-- ✅ JAVASCRIPT -->
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const filterButtons = document.querySelectorAll(".filters button");
+        const notifications = document.querySelectorAll(".notification");
+
+        /* ✅ Search Function */
+        searchInput.addEventListener("keyup", function () {
+            const filter = searchInput.value.toLowerCase();
+
+            notifications.forEach(notif => {
+                const text = notif.innerText.toLowerCase();
+                notif.style.display = text.includes(filter) ? "flex" : "none";
+            });
+        });
+
+        /* ✅ Filtering */
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.dataset.filter;
+
+                notifications.forEach(notif => {
+                    if (filter === "all") notif.style.display = "flex";
+                    else if (filter === "unread") {
+                        notif.style.display = notif.classList.contains("unread") ? "flex" : "none";
+                    } else {
+                        notif.style.display = notif.dataset.type === filter ? "flex" : "none";
+                    }
+                });
+            });
+        });
+
+        /* ✅ Mark as Read */
+        document.querySelectorAll(".mark-read").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const notif = btn.closest(".notification");
+                notif.classList.remove("unread");
+                btn.remove();
+            });
+        });
+
+        /* ✅ Delete Notification */
+        document.querySelectorAll(".delete").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const notif = btn.closest(".notification");
+                notif.remove();
+            });
+        });
+    </script>
+
+</body>
+</html>

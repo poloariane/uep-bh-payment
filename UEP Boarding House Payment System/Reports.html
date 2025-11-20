@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEP BH Payment System — Reports (Combined)</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #1a1a1a;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            height: calc(100vh - 60px);
+        }
+
+        .sidebar {
+            background: #272727;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            text-decoration: none;
+            background: #3a3a3a;
+            color: white;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover {
+            background: #505050;
+        }
+
+        .main {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #efefef;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Reports</div>
+        <div>Admin</div>
+    </div>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <a href="profile.html">Profile</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+
+            <h2>Reports Overview</h2>
+
+            <div class="search-box">
+                <input id="searchInput" type="text" placeholder="Search tenant, month, payment, or status...">
+            </div>
+
+            <!-- EXTENDED MONTHLY SUMMARY -->
+            <div class="card">
+                <h3>Monthly Summary (Full Year)</h3>
+                <table>
+                    <tr><th>Month</th><th>Total Paid</th><th>Total Unpaid</th><th>Total Collected</th></tr>
+
+                    <tr><td>January</td><td>31</td><td>0</td><td>₱39,000</td></tr>
+                    <tr><td>February</td><td>31</td><td>0</td><td>₱39,000</td></tr>
+                    <tr><td>March</td><td>31</td><td>0</td><td>₱39,000</td></tr>
+
+                    <!-- months beyond March still blank because first HTML has only data for Jan–Mar -->
+                    <tr><td>April</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>May</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>June</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>July</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>August</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>September</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>October</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>November</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>December</td><td>—</td><td>—</td><td>—</td></tr>
+                </table>
+            </div>
+
+            <!-- TENANT STATUS -->
+            <div class="card">
+                <h3>Tenant Status</h3>
+                <table>
+                    <tr><th>Tenant Name</th><th>Status</th><th>Last Payment</th></tr>
+
+                    <tr><td>Juan Dela Cruz</td><td>Paid</td><td>March 5</td></tr>
+                    <tr><td>Ana Santos</td><td>Unpaid</td><td>February 10</td></tr>
+                    <tr><td>Maria Lopez</td><td>Paid</td><td>March 1</td></tr>
+                </table>
+            </div>
+
+            <!-- PAYMENT TRENDS -->
+            <div class="card">
+                <h3>Payment Trends</h3>
+                <table>
+                    <tr><th>Month</th><th>Payments Received</th><th>Growth</th></tr>
+
+                    <tr><td>January</td><td>₱20,000</td><td>—</td></tr>
+                    <tr><td>February</td><td>₱24,000</td><td>+20%</td></tr>
+                    <tr><td>March</td><td>₱28,000</td><td>+17%</td></tr>
+                </table>
+            </div>
+
+            <!-- ROOM OCCUPANCY -->
+            <div class="card">
+                <h3>Room Occupancy</h3>
+                <table>
+                    <tr><th>Room</th><th>Status</th><th>Tenant</th></tr>
+
+                    <tr><td>Room 101</td><td>Occupied</td><td>Juan Dela Cruz</td></tr>
+                    <tr><td>Room 102</td><td>Vacant</td><td>—</td></tr>
+                    <tr><td>Room 103</td><td>Occupied</td><td>Maria Lopez</td></tr>
+                </table>
+            </div>
+
+            <!-- OVERDUE ACCOUNTS -->
+            <div class="card">
+                <h3>Overdue Accounts</h3>
+                <table>
+                    <tr><th>Tenant</th><th>Amount Due</th><th>Days Overdue</th></tr>
+
+                    <tr><td>Ana Santos</td><td>₱2,000</td><td>15 days</td></tr>
+                    <tr><td>Liza Bautista</td><td>₱2,000</td><td>40 days</td></tr>
+                </table>
+            </div>
+
+            <!-- MOVE IN / OUT -->
+            <div class="card">
+                <h3>Move-In / Move-Out Records</h3>
+                <table>
+                    <tr><th>Tenant</th><th>Action</th><th>Date</th></tr>
+
+                    <tr><td>Juan Dela Cruz</td><td>Move-In</td><td>January 5</td></tr>
+                    <tr><td>Maria Lopez</td><td>Move-Out</td><td>February 20</td></tr>
+                </table>
+            </div>
+
+            <!-- YEARLY FINANCIAL SUMMARY -->
+            <div class="card">
+                <h3>Yearly Financial Overview</h3>
+                <table>
+                    <tr><th>Category</th><th>Total</th></tr>
+
+                    <tr><td>Total Rent Collected</td><td>₱320,000</td></tr>
+                    <tr><td>Total Unpaid</td><td>₱18,000</td></tr>
+                    <tr><td>Projected Annual Income</td><td>₱380,000</td></tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SIMPLE SEARCH FUNCTION -->
+    <script>
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("keyup", () => {
+            const filter = searchInput.value.toLowerCase();
+            const tables = document.querySelectorAll("table");
+
+            tables.forEach(table => {
+                const rows = table.getElementsByTagName("tr");
+
+                for (let i = 1; i < rows.length; i++) {
+                    const text = rows[i].innerText.toLowerCase();
+                    rows[i].style.display = text.includes(filter) ? "" : "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

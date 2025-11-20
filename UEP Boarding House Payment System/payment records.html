@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Records — UEP BH Payment System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e9e9e9;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #1e1e1e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar .title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .nav {
+            width: 230px;
+            background: #2c2c2c;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 5px;
+            background: #3a3a3a;
+            border-radius: 6px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #fdfdfd;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #3a3a3a;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="title">Payment Records — UEP BH Payment System</div>
+        <div class="profile">Admin</div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <div class="main">
+            <div class="section-title">Payment Records</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tenant Name</th>
+                        <th>Month</th>
+                        <th>Amount Paid</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+    <tr>
+        <td><a href="tenant history.html" style="color: #0066cc; text-decoration: none;">Juan Dela Cruz</a></td>
+        <td>March</td>
+        <td>₱2,000</td>
+        <td style="color: green; font-weight: bold;">Paid</td>
+        <td>March 3, 2025</td>
+    </tr>
+
+    <tr>
+        <td><a href="tenant history.html" style="color: #0066cc; text-decoration: none;">Maria Santos</a></td>
+        <td>March</td>
+        <td>₱2,000</td>
+        <td style="color: red; font-weight: bold;">Unpaid</td>
+        <td>—</td>
+    </tr>
+
+    <tr>
+        <td><a href="tenant history.html" style="color: #0066cc; text-decoration: none;">Carlos Reyes</a></td>
+        <td>March</td>
+        <td>₱2,000</td>
+        <td style="color: green; font-weight: bold;">Paid</td>
+        <td>March 5, 2025</td>
+    </tr>
+
+    <tr>
+        <td><a href="tenant history.html" style="color: #0066cc; text-decoration: none;">Ana Flores</a></td>
+        <td>March</td>
+        <td>₱2,000</td>
+        <td style="color: red; font-weight: bold;">Unpaid</td>
+        <td>—</td>
+    </tr>
+</tbody>
+
+            </table>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEP BH Payment System — Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e9e9e9;
+        }
+
+        /* Topbar */
+        .topbar {
+            width: 100%;
+            background: #1e1e1e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar .title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .topbar .profile button {
+            margin-left: 15px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #cc0000;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .nav {
+            width: 230px;
+            background: #2c2c2c;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 5px;
+            background: #3a3a3a;
+            border-radius: 6px;
+        }
+
+        /* Main Content Layout */
+        .main {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #fdfdfd;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* LEFT SIDE */
+        .profile-left {
+            width: 35%;
+            background: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .profile-left img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1e7b1e;
+            margin-bottom: 15px;
+        }
+
+        .profile-left h2 {
+            margin: 10px 0 5px;
+            font-size: 22px;
+        }
+
+        .profile-left p.role {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .edit-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #1e7b1e;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* RIGHT SIDE */
+        .profile-right {
+            width: 65%;
+            padding: 30px;
+        }
+
+        .info-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .info-box {
+            margin-bottom: 18px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            margin-top: 3px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Profile</div>
+        <div class="profile">
+            <span id="roleHeader">User</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="reports.html">Reports</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+
+            <div class="profile-container">
+
+                <!-- LEFT SIDE (PHOTO + NAME + ROLE) -->
+                <div class="profile-left" id="leftSide">
+                    <img id="profileImage" src="https://via.placeholder.com/130" alt="Profile Picture">
+                    <h2 id="profileName">User Name</h2>
+                    <p class="role" id="roleText">Role</p>
+                    <button class="edit-btn">Edit Profile</button>
+                </div>
+
+                <!-- RIGHT SIDE (DETAILS) -->
+                <div class="profile-right" id="profileDetails"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // SIMULATED USER ROLE (change this later to your login system)
+        let userRole = "tenant"; 
+        // let userRole = "landlord";
+
+        const roleHeader = document.getElementById("roleHeader");
+        const roleText = document.getElementById("roleText");
+        const nameField = document.getElementById("profileName");
+        const detailsBox = document.getElementById("profileDetails");
+
+        // Tenant Data
+        const tenantData = {
+            name: "Juan Dela Cruz",
+            email: "juan.delacruz@example.com",
+            contact: "09123456789",
+            room: "204"
+        };
+
+        // Landlord Data
+        const landlordData = {
+            name: "Maria Santos",
+            email: "maria.santos@example.com",
+            contact: "09987654321"
+        };
+
+        // SHOW ROLE-BASED PROFILE
+        if (userRole === "tenant") {
+            roleHeader.textContent = "Tenant";
+            roleText.textContent = "Tenant";
+            nameField.textContent = tenantData.name;
+
+            detailsBox.innerHTML = `
+                <div class="info-title">Personal Information</div>
+
+                <div class="info-box">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">${tenantData.email}</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Contact Number</div>
+                    <div class="info-value">${tenantData.contact}</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Room Number</div>
+                    <div class="info-value">${tenantData.room}</div>
+                </div>
+            `;
+        }
+
+        if (userRole === "landlord") {
+            roleHeader.textContent = "Landlord";
+            roleText.textContent = "Landlord / Landlady";
+            nameField.textContent = landlordData.name;
+
+            detailsBox.innerHTML = `
+                <div class="info-title">Personal Information</div>
+
+                <div class="info-box">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">${landlordData.email}</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Contact Number</div>
+                    <div class="info-value">${landlordData.contact}</div>
+                </div>
+            `;
+        }
+
+        // Logout button
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            if (confirm("Are you sure you want to logout?")) {
+                window.location.href = "login.html";
+            }
+        });
+
+    </script>
+
+</body>
+</html>

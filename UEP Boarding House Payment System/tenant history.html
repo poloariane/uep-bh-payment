@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant History — UEP BH Payment System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e9e9e9;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #1e1e1e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .nav {
+            width: 230px;
+            background: #2c2c2c;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 5px;
+            background: #3a3a3a;
+            border-radius: 6px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            background: #fdfdfd;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* LEFT TENANT LIST */
+        .tenant-list {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            height: 100%;
+            overflow-y: auto;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .tenant-list h3 {
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tenant-btn {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #efefef;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .tenant-btn:hover {
+            background: #dcdcdc;
+        }
+
+        /* RIGHT HISTORY PANEL */
+        .history-panel {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .tenant-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .history-card {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 6px solid #3a3a3a;
+        }
+
+        .paid { color: green; font-weight: bold; }
+        .unpaid { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="title">Tenant Payment History</div>
+        <div class="profile">Admin</div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <div class="main">
+
+            <!-- ✅ LEFT SIDE: TENANT LIST -->
+            <div class="tenant-list">
+                <h3>Tenants</h3>
+
+                <button class="tenant-btn" onclick="showHistory('juan')">Juan Dela Cruz</button>
+                <button class="tenant-btn" onclick="showHistory('maria')">Maria Santos</button>
+                <button class="tenant-btn" onclick="showHistory('carlos')">Carlos Reyes</button>
+                <button class="tenant-btn" onclick="showHistory('ana')">Ana Flores</button>
+            </div>
+
+            <!-- ✅ RIGHT SIDE: HISTORY PANEL -->
+            <div class="history-panel" id="historyPanel">
+                <h2>Select a tenant to view history.</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showHistory(name) {
+            const history = {
+                juan: `
+                    <div class="tenant-name">Juan Dela Cruz</div>
+                    <div class="history-card">
+                        <p><strong>March 2025</strong></p>
+                        <p>Amount: ₱2,000</p>
+                        <p>Status: <span class="paid">Paid</span></p>
+                        <p>Paid On: March 3, 2025</p>
+                    </div>
+                    <div class="history-card">
+                        <p><strong>February 2025</strong></p>
+                        <p>Amount: ₱2,000</p>
+                        <p>Status: <span class="paid">Paid</span></p>
+                        <p>Paid On: February 3, 2025</p>
+                    </div>
+                `,
+                maria: `
+                    <div class="tenant-name">Maria Santos</div>
+                    <div class="history-card">
+                        <p><strong>March 2025</strong></p>
+                        <p>Amount: ₱2,000</p>
+                        <p>Status: <span class="unpaid">Unpaid</span></p>
+                    </div>
+                `,
+                carlos: `
+                    <div class="tenant-name">Carlos Reyes</div>
+                    <div class="history-card">
+                        <p><strong>March 2025</strong></p>
+                        <p>Amount: ₱2,000</p>
+                        <p>Status: <span class="paid">Paid</span></p>
+                        <p>Paid On: March 5, 2025</p>
+                    </div>
+                `,
+                ana: `
+                    <div class="tenant-name">Ana Flores</div>
+                    <div class="history-card">
+                        <p><strong>March 2025</strong></p>
+                        <p>Amount: ₱2,000</p>
+                        <p>Status: <span class="unpaid">Unpaid</span></p>
+                    </div>
+                `
+            };
+
+            document.getElementById("historyPanel").innerHTML = history[name];
+        }
+    </script>
+
+</body>
+</html>

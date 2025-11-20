@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEP BH Payment System — Settings</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e9e9e9;
+        }
+
+        /* Topbar */
+        .topbar {
+            width: 100%;
+            background: #1e1e1e;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar .title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .topbar .profile button {
+            margin-left: 15px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #cc0000;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        /* Sidebar */
+        .nav {
+            width: 230px;
+            background: #2c2c2c;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            margin-bottom: 5px;
+            background: #3a3a3a;
+            border-radius: 6px;
+        }
+
+        /* Main content */
+        .main {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: #fdfdfd;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .settings-box {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .settings-box h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .settings-item {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-item label {
+            font-size: 15px;
+        }
+
+        .settings-item input[type="text"],
+        .settings-item input[type="number"],
+        .settings-item input[type="password"],
+        .settings-item select {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .settings-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .save-btn {
+            padding: 10px 20px;
+            background: #1e7b1e;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Settings</div>
+        <div class="profile">
+            Admin
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="reports.html">Reports</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="settings.html">Settings</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <div class="section-title">Settings</div>
+
+            <!-- Account Settings -->
+            <div class="settings-box">
+                <h3>Account Settings</h3>
+                <div class="settings-item">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" value="admin">
+                </div>
+                <div class="settings-item">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" value="admin@example.com">
+                </div>
+                <div class="settings-item">
+                    <label for="password">Change Password</label>
+                    <input type="password" id="password" placeholder="New password">
+                </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="settings-box">
+                <h3>Preferences</h3>
+                <div class="settings-item">
+                    <label for="darkmode">Dark Mode</label>
+                    <input type="checkbox" id="darkmode">
+                </div>
+                <div class="settings-item">
+                    <label for="notifications">Enable Notifications</label>
+                    <input type="checkbox" id="notifications" checked>
+                </div>
+                <div class="settings-item">
+                    <label for="language">Language</label>
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="ph">Filipino</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Payment Settings -->
+            <div class="settings-box">
+                <h3>Payment Settings</h3>
+                <div class="settings-item">
+                    <label for="monthlyRent">Default Monthly Rent (₱)</label>
+                    <input type="number" id="monthlyRent" value="3000">
+                </div>
+                <div class="settings-item">
+                    <label for="gracePeriod">Grace Period (Days)</label>
+                    <input type="number" id="gracePeriod" value="5">
+                </div>
+                <div class="settings-item">
+                    <label for="lateFee">Late Fee (₱)</label>
+                    <input type="number" id="lateFee" value="150">
+                </div>
+                <div class="settings-item">
+                    <label>Accepted Payment Methods</label>
+                    <div>
+                        <input type="checkbox" checked> GCash
+                        <input type="checkbox" checked style="margin-left:10px;"> Cash
+                        <input type="checkbox" style="margin-left:10px;"> Bank Transfer
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tenant Management Settings -->
+            <div class="settings-box">
+                <h3>Tenant Management</h3>
+                <div class="settings-item">
+                    <label>Auto-generate Tenant ID</label>
+                    <input type="checkbox" checked>
+                </div>
+                <div class="settings-item">
+                    <label>Allow Partial Payments</label>
+                    <input type="checkbox">
+                </div>
+                <div class="settings-item">
+                    <label for="reminderDays">Send Reminder Before Due Date (Days)</label>
+                    <input type="number" id="reminderDays" value="3">
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="settings-box">
+                <h3>Security Settings</h3>
+                <div class="settings-item">
+                    <label>Require Password Every Login</label>
+                    <input type="checkbox" checked>
+                </div>
+                <div class="settings-item">
+                    <label>Enable Two-Factor Authentication (2FA)</label>
+                    <input type="checkbox">
+                </div>
+                <div class="settings-item">
+                    <label for="timeout">Auto-Logout Timeout (Minutes)</label>
+                    <input type="number" id="timeout" value="15">
+                </div>
+            </div>
+
+            <!-- Backup & Data -->
+            <div class="settings-box">
+                <h3>Backup & Data</h3>
+                <div class="settings-item">
+                    <label>Enable Daily Backup</label>
+                    <input type="checkbox" checked>
+                </div>
+                <div class="settings-item">
+                    <label>Auto-Clean Old Logs (6 Months)</label>
+                    <input type="checkbox">
+                </div>
+                <div class="settings-item">
+                    <label>Export Data</label>
+                    <button class="save-btn" style="background:#2c6ac9;">Export</button>
+                </div>
+            </div>
+
+            <!-- Boarding House Details -->
+            <div class="settings-box">
+                <h3>Boarding House Details</h3>
+                <div class="settings-item">
+                    <label for="bhName">Boarding House Name</label>
+                    <input type="text" id="bhName" value="UEP Boarding House">
+                </div>
+                <div class="settings-item">
+                    <label for="bhAddress">Address</label>
+                    <input type="text" id="bhAddress" value="Northern Samar, Catarman">
+                </div>
+                <div class="settings-item">
+                    <label for="bhContact">Owner Contact Number</label>
+                    <input type="text" id="bhContact" value="09123456789">
+                </div>
+                <div class="settings-item">
+                    <label for="rooms">Number of Rooms</label>
+                    <input type="number" id="rooms" value="12">
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="settings-box">
+                <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Save Settings Function
+        function saveSettings() {
+            alert("Settings Saved Successfully!");
+        }
+
+        // Logout Button
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', () => {
+            const confirmLogout = confirm("Are you sure you want to logout?");
+            if (confirmLogout) {
+                window.location.href = "login.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

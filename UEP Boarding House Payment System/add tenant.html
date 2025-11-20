@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tenant — UEP BH Payment System</title>
+    <style>
+        
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #d9d9d9; 
+            color: #000000; 
+        }
+
+        .topbar {
+            width: 97%;
+            background: #2c3e50; 
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+        }
+
+        .topbar .title {
+            font-size: 18px;
+        }
+
+        .topbar .auth-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .topbar .auth-links a:nth-child(1) { 
+            background: #0271a8;
+        }
+
+        .topbar .auth-links a:nth-child(2) { 
+            background: #c93d2b;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 54px); 
+        }
+
+        
+        .nav {
+            width: 230px;
+            background: #34495E; 
+            padding: 20px 10px 0 10px; 
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            text-decoration: none;
+            background: #0271a8; 
+            border-radius: 4px;
+            transition: 0.2s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #0271a8; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        
+        .main {
+            flex: 1;
+            background: #e9e9e9; 
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        
+        .form-box {
+            background: #4C6C79; 
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-box label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #ecf0f1; 
+            font-weight: bold;
+        }
+
+        .form-box input,
+        .form-box select {
+            width: 97%;
+            padding: 12px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border: 1px solid #bdc3c7;
+            background: #ffffff; 
+            color: #333; 
+            font-size: 16px;
+            box-sizing: border-box; 
+        }
+
+        
+        .form-box input[type="number"]::placeholder {
+            color: #7f8c8d;
+        }
+
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group .prefix {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d; 
+            font-size: 16px;
+        }
+
+        .input-group input {
+            padding-left: 30px; 
+            margin-bottom: 0;
+        }
+
+        .form-box button {
+            width: 100%;
+            padding: 15px 25px;
+            background: #1E7B1E; 
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .form-box button:hover {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System</div>
+        <div class="auth-links">
+            <a href="#">Admin</a>
+            <a href="#">Logout</a>
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="#">Dashboard</a>
+            <a href="#" class="active">Tenants</a>
+            <a href="#">Pay Rent</a>
+            <a href="#">Payment Records</a>
+            <a href="#">Reports</a>
+            <a href="#">Notifications</a>
+            <a href="#">Settings</a>
+        </div>
+
+        <div class="main">
+            <div class="section-title">Add New Tenant</div>
+
+            <div class="form-box">
+                <label for="tenantName">Tenant Name</label>
+                <input type="text" id="tenantName" placeholder="Enter full name">
+
+                <label for="roomSelect">Select Room</label>
+                <select id="roomSelect">
+                    <option value="" disabled selected>Select Room</option>
+                    <option value="room1">Room 1</option>
+                    <option value="room2">Room 2</option>
+                    <option value="room3">Room 3</option>
+                    <option value="room4">Room 4</option>
+                    <option value="room4">Room 5</option>
+                    <option value="room4">Room 6</option>
+                    <option value="room4">Room 7</option>
+                    <option value="room4">Room 8</option>
+                    <option value="room4">Room 9</option>
+                    <option value="room4">Room 10</option>
+                </select>
+
+                <label for="contact">Contact Info</label>
+                <input type="text" id="contact" placeholder="Enter phone or email">
+
+                <label for="rent">Monthly Rent (₱)</label>
+                <div class="input-group">
+                    <span class="prefix">₱</span>
+                    <input type="number" id="rent" value="1500" placeholder="1,500">
+                </div>
+
+                <button onclick="addTenant()">Add Tenant</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        function addTenant() {
+            const name = document.getElementById('tenantName').value.trim();
+            const room = document.getElementById('roomSelect').value;
+            const contact = document.getElementById('contact').value.trim();
+            const rent = document.getElementById('rent').value;
+
+            if(!name || !room) {
+                alert("Please enter tenant name and select a room.");
+                return;
+            }
+
+            
+            console.log("New Tenant Data Submitted:");
+            console.log("Name:", name);
+            console.log("Room:", room);
+            console.log("Contact:", contact);
+            console.log("Monthly Rent:", rent);
+            
+            alert('Tenant "${name}" for ${room} added successfully! (Simulation)');
+
+            
+            document.getElementById('tenantName').value = '';
+            document.getElementById('roomSelect').value = '';
+            document.getElementById('contact').value = '';
+            document.getElementById('rent').value = '1500'; 
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav a');
+            navLinks.forEach(link => {
+                if (link.textContent.trim() === 'Tenants') {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UEP BH Payment System — Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #dcdcdc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .register-box {
+            background: #ffffff;
+            width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #bfbfbf;
+            font-size: 14px;
+        }
+
+        .role-select {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-select button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            background: #3a3a3a;
+            color: white;
+        }
+
+        .role-select button.active {
+            background: #1e7b1e;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e7b1e;
+            border: none;
+            color: white;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #1e7b1e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Create Your Account</h2>
+
+        <!-- Role Selection -->
+        <label>Select Role</label>
+        <div class="role-select">
+            <button id="tenantBtn">Tenant</button>
+            <button id="landlordBtn">Landlady/Landlord</button>
+        </div>
+
+        <form id="registerForm">
+            <input type="hidden" id="role" name="role" value="">
+
+            <label>Full Name</label>
+            <input type="text" required placeholder="Enter full name">
+
+            <label>Email</label>
+            <input type="email" required placeholder="Enter email">
+
+            <label>Contact Number</label>
+            <input type="text" required placeholder="Enter contact number">
+
+            <label>Password</label>
+            <input type="password" required placeholder="Create password">
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        const tenantBtn = document.getElementById("tenantBtn");
+        const landlordBtn = document.getElementById("landlordBtn");
+        const roleInput = document.getElementById("role");
+
+        tenantBtn.addEventListener("click", () => {
+            roleInput.value = "Tenant";
+            tenantBtn.classList.add("active");
+            landlordBtn.classList.remove("active");
+        });
+
+        landlordBtn.addEventListener("click", () => {
+            roleInput.value = "Landlord";
+            landlordBtn.classList.add("active");
+            tenantBtn.classList.remove("active");
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            if (roleInput.value === "") {
+                alert("Please select a role (Tenant or Landlord)");
+                return;
+            }
+
+            alert("Registration Successful!\nRole: " + roleInput.value);
+            window.location.href = "login.html";
+        });
+    </script>
+
+</body>
+</html>

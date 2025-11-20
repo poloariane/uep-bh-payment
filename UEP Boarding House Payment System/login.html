@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UEP BH Payment System — Login</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #dcdcdc;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-box {
+        background: #ffffff;
+        width: 400px;
+        padding: 35px 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        text-align: center;
+    }
+
+    .login-box h2 {
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #bfbfbf;
+        font-size: 14px;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 12px;
+        background: #1e7b1e;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .register-link {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    .register-link a {
+        color: #1e7b1e;
+        text-decoration: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="register-link">
+        Don't have an account? <a href="register.html">Register</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        // Simulated login
+        // Replace this part with database/API validation later
+        let userRole = "";
+
+        if(email === "juan.delacruz@example.com" && password === "tenant123"){
+            userRole = "tenant";
+        } else if(email === "maria.santos@example.com" && password === "landlord123"){
+            userRole = "landlord";
+        } else {
+            alert("Invalid email or password!");
+            return;
+        }
+
+        alert("Login successful!\nRole: " + userRole);
+
+        // Redirect to dashboard
+        window.location.href = "Uep Bh Payment Prototype V2.html";
+    });
+</script>
+
+</body>
+</html>

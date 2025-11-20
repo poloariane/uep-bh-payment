@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 1 — Tenants List</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #1c1c1c;
+            color: #e5e5e5;
+        }
+
+        .topbar {
+            width: 100%;
+            background: #0f0f0f;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        .nav {
+            width: 230px;
+            background: #121212;
+            padding-top: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+        }
+
+        .nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #e5e5e5;
+            margin-bottom: 6px;
+            text-decoration: none;
+            background: #1e1e1e;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .nav a:hover {
+            background: #323232;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            background: #1c1c1c;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #fafafa;
+        }
+
+        .tenant-card {
+            background: #242424;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+
+        .tenant-card h3 {
+            margin: 0 0 8px;
+            color: #fff;
+        }
+
+        .tenant-card p {
+            margin: 5px 0;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #0f62fe;
+            padding: 10px 15px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #0047b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System — Room 1</div>
+        <div class="profile">Admin</div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="profile.html">Profile</a>
+            <a href="Uep Bh Payment Prototype V2.html">Dashboard</a>
+            <a href="tenant.html">Tenants</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <div class="main">
+            <a href="tenant.html" class="back-btn">← Back to Tenants</a>
+
+            <div class="section-title">Room 1 — Tenant List</div>
+
+            <div class="tenant-card">
+                <h3>Juan Dela Cruz</h3>
+                <p>Contact: 09123456789</p>
+                <p>Status: Paid</p>
+                <p>Last Payment: March 10, 2025</p>
+            </div>
+
+            <div class="tenant-card">
+                <h3>Maria Santos</h3>
+                <p>Contact: 09987654321</p>
+                <p>Status: Unpaid</p>
+                <p>Last Payment: February 15, 2025</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

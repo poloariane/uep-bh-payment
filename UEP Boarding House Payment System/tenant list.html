@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenants List - UEP Boarding House</title>
+    <style>
+        
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #d9d9d9; 
+            color: #000000;
+        }
+
+        .topbar {
+            width: 97%;
+            background: #2c3e50; 
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        
+        .topbar-buttons a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            margin-left: 10px;
+            border-radius: 4px;
+            font-weight: normal;
+            font-size: 14px;
+        }
+        .topbar-buttons .admin-btn {
+            background: #0271a8;
+        }
+        .topbar-buttons .logout-btn {
+            background: #c93d2b; 
+        }
+        .topbar-buttons a:hover {
+            opacity: 0.9;
+        }
+
+        .layout {
+            display: flex;
+            height: calc(100vh - 54px); 
+        }
+
+        
+        .nav {
+            width: 250px;
+            background: #34495E; 
+            padding: 20px 15px;
+        }
+
+        .nav a {
+            display: block;
+            background: #0271a8;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        
+        .nav a:nth-child(2) { 
+            background: #0271a8; 
+            font-weight: 0;
+        }
+
+        .nav a:hover {
+            background: #5a7499;
+        }
+
+        .main {
+            flex: 1;
+            padding: 25px;
+            background: #f0f0f0;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        
+        .room-card {
+            background: #4c6c79; 
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ced4da;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 10px 15px;
+        }
+        
+        .room-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            background: white;          
+            border: 1px solid #ccc; 
+            width: 150px;    
+            padding: 10px;
+            border-radius: 6px;         
+            text-align: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        
+        .tenant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px;
+        }
+        
+        .tenant-slot {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+        
+        .tenant-slot .status-dot {
+            width: 30px;
+            height: 30px;
+            background: #000000; 
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        
+        .tenant-slot.not-available {
+            background: #f1f1f1;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+        }
+        
+        .tenant-slot.not-available .status-dot {
+            background: #6c757d; 
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="title">UEP Boarding House Payment System</div>
+        <div class="topbar-buttons">
+            <a href="#" class="admin-btn">Admin</a>
+            <a href="#" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tenants-list-v2.html">Tenants List</a>
+            <a href="pay rent.html">Pay Rent</a>
+            <a href="payment records.html">Payment Records</a>
+            <a href="Reports.html">Reports</a>
+            <a href="Notifications.html">Notifications</a>
+            <a href="Settings.html">Settings</a>
+        </div>
+
+        <div class="main">
+            <div class="section-title">Tenants List</div>
+
+            <div class="room-card">
+                <div class="room-title">Room 1</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Krisha Amoyan</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Glaiza Mae Dista</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 2</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Kristel Ann Potot</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Lyniel Balisan</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Julie Anne Atencio</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Myrna Borrillo</div>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-title">Room 3</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Al Lyn Necoyco</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Casey Orna</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Lourdly De Gula Carino</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 4</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Mary Jean Cerse</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Mercy Cerse</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 5</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Amer Morallos</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Chester Amoyan</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 6</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Domingo Pala</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Joyc</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Clark Accedera</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>JM Eulin</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Loudejey Capangpangan</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+            
+            <div class="room-card">
+                <div class="room-title">Room 7</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Grace Canales</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Ariane Polo</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Mary Jirane Lipata</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Marco Ferro</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 8</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Jennie Senar</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Crestine Alvez</div>
+                    </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 9</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Jessie Jarito</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Dante Ochenta</div>
+                    </div>
+            </div>
+
+            <div class="room-card">
+                <div class="room-title">Room 10</div>
+                <div class="tenant-grid">
+                    <div class="tenant-slot"><span class="status-dot"></span>Jonathan Aoyang</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Clark Bello</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Jimsley Magpares</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Sandly Empeso</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                    <div class="tenant-slot"><span class="status-dot"></span>Ivan Carpio</div>
+                    <div class="tenant-slot not-available"><span class="status-dot"></span>Vacant</div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</body>
+</html>
